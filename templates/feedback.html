@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1 style="text-align:center;">💬 Feedback</h1>
+
+<form method="POST" class="form" style="text-align:center;">
+    <input name="sid" placeholder="Student ID" required>
+    <input name="fid" placeholder="Faculty ID" required>
+    <input name="fb" placeholder="Feedback">
+
+    <button name="action" value="add">Add</button>
+    <button name="action" value="search">Search</button>
+</form>
+
+<div class="grid">
+{% for row in data %}
+<div class="student-card">
+    <p><b>Student:</b> {{row.StudentName}}</p>
+    <p><b>Faculty:</b> {{row.FacultyName}}</p>
+    <p><b>Feedback:</b> {{row.Feedback}}</p>
+</div>
+{% endfor %}
+</div>
+
+<div style="text-align:center;">
+    <a href="/dashboard"><button>⬅ Back</button></a>
+</div>
+
+</body>
+</html>

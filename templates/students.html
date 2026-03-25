@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1 style="text-align:center;">👨‍🎓 Students</h1>
+
+<form method="POST" class="form" style="text-align:center;">
+    <input name="id" placeholder="Student ID" required>
+    <input name="name" placeholder="Name">
+    <input name="attendance" placeholder="Attendance">
+    <input name="cgpa" placeholder="CGPA">
+
+    <button name="action" value="add">Add</button>
+    <button name="action" value="delete">Delete</button>
+    <button name="action" value="search">Search</button>
+</form>
+
+<div class="grid">
+{% for row in data %}
+<div class="student-card">
+    <h3>{{row.Name}}</h3>
+    <p>ID: {{row.ID}}</p>
+    <p>Attendance: {{row.Attendance}}</p>
+    <p>CGPA: {{row.CGPA}}</p>
+    <img src="/static/qr/{{row.ID}}.png" width="100">
+</div>
+{% endfor %}
+</div>
+
+<div style="text-align:center;">
+    <a href="/dashboard"><button>⬅ Back</button></a>
+</div>
+
+</body>
+</html>

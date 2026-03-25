@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body>
+
+<h1 style="text-align:center;">📱 Scan QR</h1>
+
+<div id="reader" style="width:300px; margin:auto;"></div>
+
+<h2 id="result" style="text-align:center;"></h2>
+
+<script>
+function onScanSuccess(decodedText) {
+    fetch(`/scan_result/${decodedText}`)
+    .then(res => res.json())
+    .then(data => {
+        if(data.error){
+            document.getElementById("result").innerHTML = "❌ Not Found";
+        } else {
+            document.getElementById("result").innerHTML =
+                "✅ Name: " + data.Name + "<br>" +
+                "📊 Attendance: " + data.Attendance + "<br>" +
+                "🎓 CGPA: " + data.CGPA;
+        }
+    });
+}
+
+new Html5QrcodeScanner("reader", { fps: 10, qrbox: 250 })
+.render(onScanSuccess);
+</script>
+
+<!-- Upload QR -->
+<h3 style="text-align:center;">OR Upload QR Image</h3>
+
+<form id="uploadForm" style="text-align:center;">
+    <input type="file" name="qrfile" required>
+    <button type="submit">Upload</button>
+</form>
+
+<script>
+document.getElementById("uploadForm").onsubmit = function(e){
+    e.preventDefault();
+
+    let formData = new FormData(this);
+
+    fetch('/upload_qr', {
+        method: 'POST',
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.error){
+            document.getElementById("result").innerHTML = "⚠ Upload scan not enabled";
+        }
+    });
+}
+</script>
+
+<div style="text-align:center;">
+    <a href="/dashboard"><button>⬅ Back</button></a>
+</div>
+
+</body>
+</html>
